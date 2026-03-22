@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^Set-Location \"c:\\\\Users\\\\bxn16896\\\\OneDrive - IGT\\\\Projects\\\\github-copilot-demos\"; powershell -ExecutionPolicy Bypass -File \\.\\\\tools\\\\enable-instructions\\.ps1$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}
