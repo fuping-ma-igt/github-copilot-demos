@@ -13,6 +13,20 @@ Use this during the demo to capture concrete differences.
 | Reuse speed                       |                |             |       |
 | Team portability                  |                |             |       |
 
+Use a 0 to 2 score for each signal during the demo:
+
+- `0` = missing
+- `1` = partial
+- `2` = complete and repeatable
+
+Recommended evidence checkpoints for Module 1:
+
+1. Phone is digits-only and exactly 10 digits in output.
+2. Error messages are specific (missing vs invalid).
+3. `valid` strictly matches `errors.length === 0`.
+4. Behavior is stable across two reruns with same prompt.
+5. Output shape remains unchanged.
+
 ## Module 2: Instructions Disabled vs Enabled
 
 | Signal                         | Disabled | Enabled | Notes |

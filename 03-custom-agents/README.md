@@ -6,8 +6,9 @@ This module demonstrates a named custom agent that performs scoped implementatio
 
 1. Agent persona and task boundaries
 2. Scoped file targets for implementation
-3. Local PR simulation for review workflow
+3. Agent-driven real GitHub PR creation for review workflow
 
-## Simulated PR
+## GitHub PR Workflow
 
-A PowerShell script writes `PR_DRAFT.md` from local git history and changes.
+The custom agent is configured to create a real pull request after implementation and passing tests.
+If needed, use `tools/create-pr.ps1` as a manual fallback from a feature branch.

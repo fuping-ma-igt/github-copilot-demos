@@ -12,7 +12,7 @@ This script is optimized for a 45 to 60 minute technical session.
 
 1. Module 1 (15 to 20 min): One-off prompt vs reusable prompt files
 2. Module 2 (15 to 20 min): Custom instructions disabled vs enabled
-3. Module 3 (15 to 20 min): Custom agent scoped work + local PR simulation
+3. Module 3 (15 to 20 min): Custom agent scoped work + real GitHub PR
 4. Optional advanced overlays (up to 15 min): trimmed production patterns
 
 ## Ground Rules During Demo
@@ -31,9 +31,12 @@ Improve normalizeContacts so it validates email and phone, and returns useful er
 ```
 
 - Show generated output quality and consistency.
+- Re-run the same prompt once in a fresh chat and note differences.
 - Open `01-one-off-vs-prompts/scenario-with/.prompts/contact-validation.prompt.md`.
 - In `01-one-off-vs-prompts/scenario-with/task.js`, run the same task using prompt file context.
+- Re-run once more in a fresh chat with the same prompt.
 - Compare consistency, structure, and reusability.
+- Score both passes in `COMPARISON_MATRIX.md` using 0 to 2 per signal.
 
 Optional advanced overlay:
 
@@ -81,7 +84,7 @@ Optional advanced overlay:
 - Invoke named agent from chat and prompt:
 
 ```text
-Implement debounce with tests and update documentation in this module only.
+Implement debounce with tests and update documentation in this module only, then create a PR.
 ```
 
 - Run tests:
@@ -92,13 +95,17 @@ npm test
 cd ..\..
 ```
 
-- Simulate PR draft:
+- Confirm PR creation:
 
 ```powershell
-.\tools\simulate-pr.ps1
+# Manual fallback if agent did not create PR:
+git checkout -b demo/module3-debounce
+git add .
+git commit -m "feat: module 3 debounce with tests"
+.\tools\create-pr.ps1 -Title "feat: module 3 debounce with tests"
 ```
 
-- Open generated `03-custom-agents/PR_DRAFT.md` for review.
+- Open the created GitHub PR URL for review.
 - Disable agent artifact:
 
 ```powershell

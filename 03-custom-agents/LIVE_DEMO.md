@@ -11,7 +11,7 @@ Then reload VS Code window if the agent is not listed yet.
 ## Suggested Agent Prompt
 
 ```text
-Implement debounce in src/utils.js with tests in tests/utils.test.js and update notes in this module only.
+Implement debounce in src/utils.js with tests in tests/utils.test.js, update notes in this module only, and create a PR when done.
 ```
 
 ## Run Tests
@@ -22,8 +22,12 @@ npm test
 cd ..\..
 ```
 
-## Simulate PR Draft
+## PR Creation (by Agent)
 
 ```powershell
-.\tools\simulate-pr.ps1
+# Optional manual fallback if PR was not created by the agent:
+git checkout -b demo/module3-debounce
+git add .
+git commit -m "feat: module 3 debounce with tests"
+.\tools\create-pr.ps1 -Title "feat: module 3 debounce with tests"
 ```

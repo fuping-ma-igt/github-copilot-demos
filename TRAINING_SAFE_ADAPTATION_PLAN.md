@@ -31,7 +31,7 @@ Help attendees understand Copilot features faster by keeping the core demo simpl
 
 ### Module 3 (Custom Agents)
 
-- Keep current scoped-agent workflow and local PR simulation.
+- Keep current scoped-agent workflow and real GitHub PR creation.
 - Add evaluation focus on lightweight RPI behavior:
   - small research step
   - explicit plan/decomposition

@@ -6,6 +6,7 @@
 2. Active Copilot entitlement
 3. Git installed and authenticated
 4. Node.js 20+ for tests in Module 3
+5. GitHub CLI (`gh`) installed and authenticated for real PR creation in Module 3
 
 ## Recommended VS Code Settings
 
@@ -37,4 +38,7 @@ Run in PowerShell at repository root:
 git init
 git add .
 git commit -m "chore: initial copilot demo scaffold"
+gh auth login
 ```
+
+Before creating a PR, work from a feature branch (not `main`/`master`) and commit your changes.

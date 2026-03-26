@@ -1,11 +1,11 @@
 $ErrorActionPreference = "Stop"
 
 $root = Split-Path -Parent $PSScriptRoot
-$target = Join-Path $root ".github/chatmodes/feature-implementer.chatmode.md"
+$target = Join-Path $root ".github/agents/feature-implementer.agent.md"
 
 if (Test-Path $target) {
   Remove-Item -Path $target -Force
-  Write-Host "Disabled named custom agent/chat mode"
+  Write-Host "Disabled custom agent"
 } else {
-  Write-Host "Named custom agent/chat mode already disabled"
+  Write-Host "Custom agent already disabled"
 }
