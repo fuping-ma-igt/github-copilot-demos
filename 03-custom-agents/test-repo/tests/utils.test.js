@@ -18,3 +18,37 @@ test("debounce delays execution and keeps latest call", async () => {
   await new Promise((resolve) => setTimeout(resolve, 40));
   assert.deepEqual(calls, ["second"]);
 });
+
+test("debounce preserves latest this context", async () => {
+  const receiver = {
+    calls: [],
+    add(value) {
+      this.calls.push(value);
+    },
+  };
+
+  const wrapped = debounce(receiver.add, 20);
+  wrapped.call(receiver, "kept");
+
+  await new Promise((resolve) => setTimeout(resolve, 40));
+  assert.deepEqual(receiver.calls, ["kept"]);
+});
+
+test("debounce validates inputs", () => {
+  assert.throws(
+    () => debounce(null, 10),
+    (error) =>
+      error &&
+      error.code === "INVALID_FUNCTION" &&
+      error.message === "Please provide a function to debounce."
+  );
+
+  assert.throws(
+    () => debounce(() => {}, -1),
+    (error) =>
+      error &&
+      error.code === "INVALID_DELAY" &&
+      error.message ===
+        "Please provide a non-negative finite delay in milliseconds."
+  );
+});
